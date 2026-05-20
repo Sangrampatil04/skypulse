@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>SkyPulse</title>
+  {% load static %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+</head>
+<body>
+
+  <!-- Dynamic sky background -->
+  <div class="sky-background" id="skyBg"></div>
+
+  <div class="app-container">
+
+    <!-- LEFT COLUMN (sticky on desktop) -->
+    <div class="left-column">
+
+      <!-- Search -->
+      <div class="search-container">
+        <span class="search-icon">⌕</span>
+        <input type="text" class="search-bar"
+               placeholder="Search city..." id="search-input"
+               autocomplete="off">
+        <div class="autocomplete-dropdown" id="autocomplete-dropdown" hidden></div>
+      </div>
+
+      <!-- Recent searches -->
+      <div class="recent-searches" id="recent-searches"></div>
+
+      <!-- Favorites -->
+      <div class="favorites-section">
+        <div class="favorites-title">⭐ Favorites</div>
+        <div class="favorites-list" id="favorites-list"></div>
+      </div>
+
+      <!-- Hero weather card -->
+      <div class="glass-card weather-hero" id="weatherHero">
+        <div class="weather-icon-hero" id="weather-icon">⛅</div>
+        <div class="city-name" id="city-name">Mumbai</div>
+        <div class="weather-condition" id="weather-desc">Loading...</div>
+        <div class="temperature-display">
+          <span id="main-temp">--</span>
+          <span class="unit" id="temp-unit">°C</span>
+        </div>
+        <div class="temp-range" id="tempRange">Feels like <span id="feels-like">--</span></div>
+        <div class="unit-toggle" id="unit-toggle">
+          <button class="unit-btn active" id="unit-toggle-label">°C</button>
+        </div>
+        <!-- Stats row -->
+        <div class="stats-row" id="statsRow">
+          <div class="stat-pill"><span class="stat-icon">💧</span><div class="stat-label">Humidity</div><div class="stat-value" id="humidity">--</div></div>
+          <div class="stat-pill"><span class="stat-icon">🧭</span><div class="stat-label">Pressure</div><div class="stat-value" id="pressure">--</div></div>
+          <div class="stat-pill"><span class="stat-icon">🌬️</span><div class="stat-label">Wind</div><div class="stat-value" id="wind-speed">--</div></div>
+          <div class="stat-pill"><span class="stat-icon">👁️</span><div class="stat-label">Visibility</div><div class="stat-value" id="visibility">--</div></div>
+          <div class="stat-pill"><span class="stat-icon">☀️</span><div class="stat-label">UV Index</div><div class="stat-value" id="uv-index">--</div></div>
+        </div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.6); margin-top: 10px;" id="last-updated"></div>
+      </div>
+
+      <!-- Nav links for new features -->
+      <nav class="nav-links" id="nav-links" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+          <button class="nav-btn glass-btn" data-section="compare-section">🔄 Compare</button>
+          <button class="nav-btn glass-btn" data-section="travel-section">✈️ Travel</button>
+          <button class="nav-btn glass-btn" id="add-fav-btn">⭐ Add Fav</button>
+          <button class="nav-btn glass-btn" id="gps-btn">📍 GPS</button>
+          <span class="alert-badge" id="alert-badge" style="display:none;">0</span>
+      </nav>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column" id="dashboard-grid" style="display:none;">
+
+      <!-- Hourly forecast -->
+      <div class="glass-card">
+        <div style="padding:var(--space-lg) var(--space-lg) var(--space-sm)">
+          <div class="aqi-card-title">🕐 Hourly Forecast</div>
+        </div>
+        <div class="hourly-strip" id="hourly-strip"></div>
+      </div>
+
+      <!-- 7-day forecast -->
+      <div class="glass-card" style="padding:var(--space-lg)">
+        <div class="aqi-card-title" style="margin-bottom:var(--space-md)">
+          📅 7-Day Forecast
+        </div>
+        <div class="daily-forecast" id="daily-list"></div>
+      </div>
+
+      <!-- AQI card -->
+      <div class="glass-card aqi-card" id="aqiCard">
+        <div class="aqi-card-header">
+          <div class="aqi-card-title">💨 Air Quality</div>
+          <div class="live-badge">
+            <div class="live-dot" id="aqi-pulse-dot"></div> LIVE
+          </div>
+        </div>
+        <div class="aqi-number-display">
+          <div class="aqi-big-number" id="aqi-number">--</div>
+          <div>
+            <div class="aqi-status-pill" id="aqi-label">--</div>
+            <div style="font-size:11px;color:var(--text-quaternary)" id="aqi-health-msg"></div>
+          </div>
+        </div>
+        <div class="aqi-scale-bar">
+          <div class="aqi-scale-pointer" id="aqiPointer"></div>
+        </div>
+        <div class="aqi-scale-labels">
+          <span>0</span><span>Good</span><span>Moderate</span>
+          <span>Poor</span><span>500+</span>
+        </div>
+        <div class="pollutant-grid" id="pollutantGrid" style="margin-top:var(--space-lg)">
+          <div class="pollutant-item"><div class="pollutant-name">PM2.5</div><div class="pollutant-value" id="pm25-val">--</div><div class="pollutant-unit">µg/m³</div></div>
+          <div class="pollutant-item"><div class="pollutant-name">PM10</div><div class="pollutant-value" id="pm10-val">--</div><div class="pollutant-unit">µg/m³</div></div>
+          <div class="pollutant-item"><div class="pollutant-name">Ozone</div><div class="pollutant-value" id="o3-val">--</div><div class="pollutant-unit">µg/m³</div></div>
+          <div class="pollutant-item"><div class="pollutant-name">NO2</div><div class="pollutant-value" id="no2-val">--</div><div class="pollutant-unit">µg/m³</div></div>
+          <div class="pollutant-item"><div class="pollutant-name">SO2</div><div class="pollutant-value" id="so2-val">--</div><div class="pollutant-unit">µg/m³</div></div>
+          <div class="pollutant-item"><div class="pollutant-name">CO</div><div class="pollutant-value" id="co-val">--</div><div class="pollutant-unit">mg/m³</div></div>
+        </div>
+      </div>
+
+      <!-- Info grid (2x2) -->
+      <div class="info-grid" id="infoGrid">
+          <!-- Sun & Moon -->
+          <div class="glass-card info-card" id="sun-moon-card">
+              <div class="info-card-label">🌅 Sun & Moon</div>
+              <div><span class="info-card-value" id="sunrise-time" style="font-size: 24px;">--</span></div>
+              <div class="info-card-subtitle" id="sunset-time">--</div>
+              <div class="info-card-subtitle">Moon: <span id="moon-phase">--</span></div>
+          </div>
+
+          <!-- Wind Card -->
+          <div class="glass-card info-card" id="wind-card">
+              <div class="info-card-label">🌬️ Wind</div>
+              <div class="info-card-value" id="wind-speed-val" style="font-size: 24px;">--</div>
+              <div class="info-card-subtitle" id="wind-gust-val">--</div>
+              <div class="info-card-subtitle"><span id="wind-dir-val">--</span> • <span id="wind-beaufort">--</span></div>
+          </div>
+
+          <!-- Humidity Card -->
+          <div class="glass-card info-card" id="humidity-card">
+              <div class="info-card-label">💧 Humidity</div>
+              <div class="info-card-value" id="humidity-val-detail">--</div>
+              <div class="humidity-gauge"><div class="humidity-fill" id="humidity-bar-fill" style="width:0%"></div></div>
+              <div class="info-card-subtitle" id="comfort-level">--</div>
+              <div class="info-card-subtitle">Feels Like <span id="feels-like-detail">--</span></div>
+          </div>
+
+          <!-- Health Risk Card -->
+          <div class="glass-card info-card health-risk-card" id="health-risk-card" style="grid-column: span 2;">
+              <div class="info-card-label">🫀 Your Health Risk</div>
+              <div id="health-form-wrap">
+                  <div class="health-form">
+                      <label class="form-label" style="display:block;margin-bottom:8px;font-size:13px;">Age <input type="number" id="health-age" class="glass-input" min="1" max="120" value="30" style="width:60px;display:inline-block;padding:4px;"></label>
+                      <div class="conditions-grid" style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:12px;">
+                          <label class="cond-check"><input type="checkbox" value="asthma"> Asthma</label>
+                          <label class="cond-check"><input type="checkbox" value="diabetes"> Diabetes</label>
+                          <label class="cond-check"><input type="checkbox" value="heart_disease"> Heart Disease</label>
+                          <label class="cond-check"><input type="checkbox" value="pregnancy"> Pregnancy</label>
+                          <label class="cond-check"><input type="checkbox" value="copd"> COPD</label>
+                      </div>
+                      <button class="glass-btn health-submit" id="health-submit">Calculate Risk</button>
+                  </div>
+              </div>
+              <div id="health-result" style="display:none;">
+                  <div style="font-size: 32px; font-weight: bold; line-height: 1;"><span id="health-score">0</span></div>
+                  <div class="info-card-subtitle" id="health-label" style="font-size: 14px; font-weight: bold; margin-bottom: 8px;">--</div>
+                  <p id="health-advice" style="font-size: 13px;"></p>
+                  <div id="health-conditions-list" style="font-size: 12px; margin-top: 8px;"></div>
+                  <button class="glass-btn" id="health-update-btn" style="margin-top:12px; font-size:12px; padding:4px 12px;">Update Profile</button>
+              </div>
+          </div>
+          
+          <!-- Feature 2: AI Explanation Card -->
+          <div class="glass-card info-card ai-card" id="ai-card" style="grid-column: span 2;">
+              <div class="info-card-label">🤖 Why is the air like this today?</div>
+              <button class="glass-btn ai-explain-btn" id="ai-explain-btn" style="margin-top:12px;">Explain Today's Air</button>
+              <div id="ai-loading" class="ai-loading" style="display:none; font-size:13px; margin-top:12px;">Analyzing...</div>
+              <div id="ai-result" style="display:none; margin-top:12px;">
+                  <p id="ai-explanation" style="font-size: 14px; line-height: 1.5;"></p>
+                  <div class="ai-tips" id="ai-tips" style="margin-top: 12px; font-size: 13px;"></div>
+                  <button class="glass-btn" id="ai-refresh-btn" style="margin-top:12px; font-size:12px; padding:4px 12px;">🔄 Refresh</button>
+              </div>
+          </div>
+
+          <!-- Feature 3: Activity Planner Card -->
+          <div class="glass-card info-card activity-card" id="activity-card" style="grid-column: span 2;">
+              <div class="info-card-label">🏃 Activity Time Planner</div>
+              <div class="activity-tabs" id="activity-tabs" style="margin-top: 12px;">
+                  <button class="activity-tab active" data-filter="all">All</button>
+                  <button class="activity-tab" data-filter="Jogging">🏃 Jogging</button>
+                  <button class="activity-tab" data-filter="Cycling">🚴 Cycling</button>
+                  <button class="activity-tab" data-filter="Kids Play">👶 Kids</button>
+                  <button class="activity-tab" data-filter="Outdoor Work">💼 Work</button>
+              </div>
+              <div class="activity-timeline" id="activity-timeline" style="margin-top: 12px;"></div>
+              <div class="activity-best" id="activity-best" style="font-size: 12px; margin-top: 8px;"></div>
+          </div>
+
+          <!-- Feature 5: Smart Alerts Card -->
+          <div class="glass-card info-card alerts-card" id="alerts-card" style="grid-column: span 2;">
+              <div class="info-card-label">🔔 Smart Alerts</div>
+              <div class="alert-setup" style="margin-top: 12px;">
+                  <label class="form-label" style="font-size:13px;">Alert when AQI crosses: <span id="alert-threshold-display">100</span></label>
+                  <input type="range" id="alert-slider" min="0" max="500" value="100" class="alert-slider" style="width:100%;margin:12px 0;">
+                  <div class="alert-color-preview" id="alert-color-preview" style="height:4px;border-radius:2px;background:#FF9500;margin-bottom:12px;"></div>
+                  <button class="glass-btn" id="save-alert-btn">Save Alert</button>
+              </div>
+              <div id="alert-log" class="alert-log" style="font-size: 12px; margin-top: 12px;"></div>
+          </div>
+
+          <!-- Feature 6: Download Report -->
+          <div class="glass-card info-card report-card" id="report-card" style="grid-column: span 2;">
+              <div class="info-card-label">📄 Download Report</div>
+              <p style="font-size: 13px; margin: 12px 0;">Get a full air quality and weather report for the current city.</p>
+              <div style="display: flex; gap: 8px;">
+                  <button class="glass-btn" id="download-pdf-btn" style="flex:1;">📥 PDF</button>
+                  <button class="glass-btn" id="download-csv-btn" style="flex:1;">📊 CSV</button>
+              </div>
+          </div>
+
+      </div>
+      
+      <!-- Feature 4: Compare Cities Section -->
+      <section class="compare-section glass-card" id="compare-section" style="display:none; margin-top:16px;">
+          <div style="padding: 24px;">
+              <div class="info-card-label" style="margin-bottom: 16px;">🔄 Compare Cities</div>
+              <div class="compare-inputs" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+                  <input type="text" class="glass-input compare-input" id="compare-city-1" placeholder="City 1">
+                  <input type="text" class="glass-input compare-input" id="compare-city-2" placeholder="City 2">
+                  <input type="text" class="glass-input compare-input" id="compare-city-3" placeholder="City 3">
+              </div>
+              <button class="glass-btn compare-btn" id="compare-btn">Compare Now</button>
+              <div id="compare-results" class="compare-results" style="margin-top:16px;"></div>
+          </div>
+      </section>
+
+      <!-- Feature 7: Travel Route Section -->
+      <section class="travel-section glass-card" id="travel-section" style="display:none; margin-top:16px;">
+          <div style="padding: 24px;">
+              <div class="info-card-label" style="margin-bottom: 16px;">✈️ Travel Route Planner</div>
+              <div class="travel-inputs" id="travel-inputs" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+                  <input type="text" class="glass-input travel-input" placeholder="City 1">
+                  <input type="text" class="glass-input travel-input" placeholder="City 2">
+              </div>
+              <button class="glass-btn" id="add-travel-city">+ Add City</button>
+              <button class="glass-btn travel-check-btn" id="travel-check-btn">Check Route</button>
+              <div id="travel-results" class="travel-results" style="margin-top:16px;"></div>
+          </div>
+      </section>
+
+    </div>
+    
+    <!-- Skeleton loader -->
+    <div class="skeleton-wrapper" id="skeleton-wrapper" style="display:grid;grid-template-columns:1fr;gap:16px;grid-column:2;">
+        <div class="skeleton" style="height:200px;"></div>
+        <div class="skeleton" style="height:400px;"></div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast-container"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="{% static 'js/app.js' %}?v=2"></script>
+</body>
+</html>

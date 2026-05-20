@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyPulse — Learn About Air Quality</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="weather-night">
+<div class="bg-layer"><div class="bg-gradient"></div><div class="stars-container" id="stars-container"></div></div>
+<div class="app-wrapper">
+    <header class="app-header">
+        <a href="/" class="logo" style="text-decoration:none;"><span class="logo-icon">⛅</span><span class="logo-text">SkyPulse</span></a>
+        <h1 style="font-size:1.3rem;font-weight:700;color:var(--text-primary);">📚 Learn About Air Quality</h1>
+    </header>
+
+    <div class="edu-grid">
+        <!-- Pollutant Flip Cards -->
+        <div class="flip-card"><div class="flip-inner">
+            <div class="flip-front glass-card"><div class="pollutant-icon">🔴</div><h3>PM2.5</h3><p>Fine Particulate Matter</p></div>
+            <div class="flip-back glass-card"><h3>PM2.5</h3><p><strong>What:</strong> Tiny particles 2.5 microns wide — 30x thinner than human hair</p><p><strong>Sources:</strong> Vehicle exhaust, construction dust, wildfires, cooking smoke</p><p><strong>Health:</strong> Penetrates deep into lungs, enters bloodstream, causes heart and lung disease</p><p><strong>Safe limit:</strong> WHO: 5 µg/m³ (annual), India NAAQS: 40 µg/m³</p></div>
+        </div></div>
+
+        <div class="flip-card"><div class="flip-inner">
+            <div class="flip-front glass-card"><div class="pollutant-icon">🟠</div><h3>PM10</h3><p>Coarse Particles</p></div>
+            <div class="flip-back glass-card"><h3>PM10</h3><p><strong>What:</strong> Coarse particles up to 10 microns</p><p><strong>Sources:</strong> Road dust, pollen, mold, sea salt</p><p><strong>Health:</strong> Irritates nose, throat, lungs</p><p><strong>Safe limit:</strong> WHO: 15 µg/m³, India: 60 µg/m³</p></div>
+        </div></div>
+
+        <div class="flip-card"><div class="flip-inner">
+            <div class="flip-front glass-card"><div class="pollutant-icon">🟡</div><h3>O₃ (Ozone)</h3><p>Ground-Level Ozone</p></div>
+            <div class="flip-back glass-card"><h3>Ozone (O₃)</h3><p><strong>What:</strong> Gas formed when sunlight reacts with car exhaust</p><p><strong>Sources:</strong> Not directly emitted — forms in atmosphere on hot sunny days</p><p><strong>Health:</strong> Chest pain, coughing, throat irritation, worsens asthma</p><p><strong>Safe limit:</strong> WHO: 100 µg/m³ (8-hour)</p></div>
+        </div></div>
+
+        <div class="flip-card"><div class="flip-inner">
+            <div class="flip-front glass-card"><div class="pollutant-icon">🟤</div><h3>NO₂</h3><p>Nitrogen Dioxide</p></div>
+            <div class="flip-back glass-card"><h3>NO₂</h3><p><strong>What:</strong> Reddish-brown gas with sharp smell</p><p><strong>Sources:</strong> Cars, trucks, power plants, gas stoves</p><p><strong>Health:</strong> Inflames airways, increases asthma attacks</p><p><strong>Safe limit:</strong> WHO: 10 µg/m³ (annual)</p></div>
+        </div></div>
+
+        <div class="flip-card"><div class="flip-inner">
+            <div class="flip-front glass-card"><div class="pollutant-icon">🟣</div><h3>SO₂</h3><p>Sulfur Dioxide</p></div>
+            <div class="flip-back glass-card"><h3>SO₂</h3><p><strong>What:</strong> Pungent gas from burning sulfur fuels</p><p><strong>Sources:</strong> Coal power plants, volcanoes, industrial factories</p><p><strong>Health:</strong> Eye, nose, throat irritation; aggravates asthma</p><p><strong>Safe limit:</strong> WHO: 40 µg/m³ (24-hour)</p></div>
+        </div></div>
+
+        <div class="flip-card"><div class="flip-inner">
+            <div class="flip-front glass-card"><div class="pollutant-icon">⚫</div><h3>CO</h3><p>Carbon Monoxide</p></div>
+            <div class="flip-back glass-card"><h3>CO</h3><p><strong>What:</strong> Odourless, colourless toxic gas</p><p><strong>Sources:</strong> Car engines, generators, gas heaters</p><p><strong>Health:</strong> Reduces oxygen in blood, causes dizziness, fatal at high levels</p><p><strong>Safe limit:</strong> WHO: 4 mg/m³ (24-hour)</p></div>
+        </div></div>
+    </div>
+
+    <!-- AQI Scale -->
+    <div class="glass-card edu-scale-card">
+        <h2 class="card-title">AQI Scale Explained</h2>
+        <div class="aqi-scale-bar">
+            <div class="scale-seg" style="background:#00e400;"><span>0-50</span><small>Good</small></div>
+            <div class="scale-seg" style="background:#ffff00;color:#333;"><span>51-100</span><small>Moderate</small></div>
+            <div class="scale-seg" style="background:#ff7e00;"><span>101-150</span><small>Unhealthy SG</small></div>
+            <div class="scale-seg" style="background:#ff0000;"><span>151-200</span><small>Unhealthy</small></div>
+            <div class="scale-seg" style="background:#8f3f97;"><span>201-300</span><small>Very Unhealthy</small></div>
+            <div class="scale-seg" style="background:#7e0023;"><span>301+</span><small>Hazardous</small></div>
+        </div>
+        <div class="scale-advice">
+            <div class="advice-row"><span style="color:#00e400;">●</span> Good — Enjoy outdoor activities freely. Windows open!</div>
+            <div class="advice-row"><span style="color:#ffff00;">●</span> Moderate — Sensitive people should limit prolonged outdoor exertion.</div>
+            <div class="advice-row"><span style="color:#ff7e00;">●</span> Unhealthy SG — Children, elderly, and asthmatics should stay indoors.</div>
+            <div class="advice-row"><span style="color:#ff0000;">●</span> Unhealthy — Everyone reduce outdoor activity. Close windows.</div>
+            <div class="advice-row"><span style="color:#8f3f97;">●</span> Very Unhealthy — Avoid all outdoor physical activity. Wear N95 mask.</div>
+            <div class="advice-row"><span style="color:#7e0023;">●</span> Hazardous — Stay indoors. Emergency conditions. Run air purifier.</div>
+        </div>
+    </div>
+
+    <!-- Mask Guide -->
+    <div class="glass-card edu-mask-card">
+        <h2 class="card-title">😷 Mask Guide</h2>
+        <div class="mask-grid">
+            <div class="mask-item"><div class="mask-icon">🧣</div><h4>Cloth Mask</h4><p>Protects against PM10 only. Not effective for fine particles.</p><p class="mask-when">Use when: AQI 100-150</p></div>
+            <div class="mask-item"><div class="mask-icon">😷</div><h4>Surgical Mask</h4><p>Partial protection. Blocks some larger particles.</p><p class="mask-when">Use when: AQI 150-200</p></div>
+            <div class="mask-item highlight-mask"><div class="mask-icon">🔬</div><h4>N95 Mask ✅</h4><p>Best protection. Blocks PM2.5 and fine particles effectively.</p><p class="mask-when">Use when: AQI 200+</p></div>
+        </div>
+    </div>
+
+    <!-- Did You Know -->
+    <div class="glass-card edu-facts-card">
+        <h2 class="card-title">💡 Did You Know?</h2>
+        <div class="fact-box">💡 A single bus emits PM2.5 equal to 50 cars. Public transport still wins because it replaces those 50 car trips.</div>
+        <div class="fact-box">💡 Indoor air can be 2-5x more polluted than outdoor air. Cooking, cleaning products, and poor ventilation are common causes.</div>
+        <div class="fact-box">💡 Plants like Spider Plant and Peace Lily can filter some indoor air pollutants naturally.</div>
+    </div>
+</div>
+<script>
+// Generate stars for background
+const sc = document.getElementById('stars-container');
+if(sc) for(let i=0;i<80;i++){const s=document.createElement('div');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;`;sc.appendChild(s);}
+</script>
+</body>
+</html>

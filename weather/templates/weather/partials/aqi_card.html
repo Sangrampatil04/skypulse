@@ -1,0 +1,49 @@
+<!-- AQI Dashboard Card Partial -->
+<div class="glass-card aqi-card" id="aqi-card">
+    <h2 class="card-title">💨 Air Quality Index</h2>
+    <div class="aqi-main">
+        <div class="aqi-gauge-wrap">
+            <canvas id="aqi-gauge" width="200" height="200"></canvas>
+            <div class="aqi-center-text">
+                <span class="aqi-number" id="aqi-number">--</span>
+                <span class="aqi-label" id="aqi-label">Loading</span>
+            </div>
+        </div>
+        <div class="aqi-status" id="aqi-status">
+            <div class="aqi-pulse-dot" id="aqi-pulse-dot"></div>
+            <span id="aqi-health-msg" class="aqi-health-msg">Checking air quality...</span>
+        </div>
+    </div>
+    <div class="pollutant-bars" id="pollutant-bars">
+        <div class="pollutant-item">
+            <span class="pollutant-name">PM2.5</span>
+            <div class="pollutant-bar-track"><div class="pollutant-bar-fill" id="pm25-bar"></div></div>
+            <span class="pollutant-val" id="pm25-val">--</span>
+        </div>
+        <div class="pollutant-item">
+            <span class="pollutant-name">PM10</span>
+            <div class="pollutant-bar-track"><div class="pollutant-bar-fill" id="pm10-bar"></div></div>
+            <span class="pollutant-val" id="pm10-val">--</span>
+        </div>
+        <div class="pollutant-item">
+            <span class="pollutant-name">O₃</span>
+            <div class="pollutant-bar-track"><div class="pollutant-bar-fill" id="o3-bar"></div></div>
+            <span class="pollutant-val" id="o3-val">--</span>
+        </div>
+        <div class="pollutant-item">
+            <span class="pollutant-name">NO₂</span>
+            <div class="pollutant-bar-track"><div class="pollutant-bar-fill" id="no2-bar"></div></div>
+            <span class="pollutant-val" id="no2-val">--</span>
+        </div>
+        <div class="pollutant-item">
+            <span class="pollutant-name">CO</span>
+            <div class="pollutant-bar-track"><div class="pollutant-bar-fill" id="co-bar"></div></div>
+            <span class="pollutant-val" id="co-val">--</span>
+        </div>
+        <div class="pollutant-item">
+            <span class="pollutant-name">SO₂</span>
+            <div class="pollutant-bar-track"><div class="pollutant-bar-fill" id="so2-bar"></div></div>
+            <span class="pollutant-val" id="so2-val">--</span>
+        </div>
+    </div>
+</div>
